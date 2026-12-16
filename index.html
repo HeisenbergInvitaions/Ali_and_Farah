@@ -7,19 +7,21 @@ body{background:var(--bg);color:var(--ink);font-family:'Cormorant Garamond',seri
 body.lock{overflow:hidden;height:100vh}
 .script{font-family:'Pinyon Script',cursive;font-weight:400}
 .cap{font:500 .72rem 'Cinzel',serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
-/* envelope */
-#env{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 30%,#6a3835,#4a2322 85%);display:grid;place-items:center;cursor:pointer;transition:opacity 1s .8s,visibility 0s 1.8s;overflow:hidden}
+/* entrance card */
+#env{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#b39a6c,#7f6a47 90%);transition:opacity .9s .5s,visibility 0s 1.4s}
 #env.open{opacity:0;visibility:hidden}
-.flap{position:absolute;top:0;left:0;right:0;height:62%;background:linear-gradient(#7a4543,#5c302f);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s;filter:drop-shadow(0 12px 14px #0008)}
-#env.open .flap{transform:rotateX(180deg)}
-.seal{position:absolute;top:calc(62% - 70px);left:50%;transform:translateX(-50%);width:120px;transition:opacity .4s}
-#env.open .seal{opacity:0}
-.tap{position:absolute;bottom:7%;color:#d8b865;letter-spacing:.35em;font:500 .75rem 'Cinzel',serif;animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.35}}
-.emb-svg{position:absolute;pointer-events:none}.emb-svg.top{inset:0;width:100%;height:100%}.emb-svg.bot{left:0;bottom:-3%;width:100%;height:30%;transform:scaleY(-1)}
-.emb-svg path{fill:none;stroke-width:5;stroke-linecap:round}
-.emb{position:absolute;bottom:26%;left:0;right:0;text-align:center;color:#5a2f2d;text-shadow:1.5px 1.5px 1px #1c0a0acc,-1px -1px 1px #d9a09066}
-.emb b{display:block;font:400 clamp(2.8rem,13vw,4.2rem)/1.2 'Pinyon Script',cursive}.emb span{font:500 .8rem 'Cinzel',serif;letter-spacing:.4em}
+.ec{position:relative;width:min(88vw,400px);aspect-ratio:.76;border-radius:24px;overflow:hidden;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1rem;
+background:radial-gradient(ellipse at 88% 88%,rgba(184,146,62,.18),transparent 55%),radial-gradient(ellipse at 8% 12%,rgba(196,170,120,.25),transparent 50%),linear-gradient(160deg,#f7efde,#f3e9d4 60%,#eadcc0);box-shadow:0 30px 60px #0006;transition:transform 1s,opacity .8s}
+#env.open .ec{transform:scale(1.1);opacity:0}
+.ec>*:not(.lf){position:relative;z-index:1}
+.ec::before{content:"";position:absolute;inset:12px;border:1px solid var(--gold);border-radius:16px;pointer-events:none}.ec::after{content:"";position:absolute;inset:18px;border:1px solid #b8923e55;border-radius:11px;pointer-events:none}
+.dm{position:absolute!important;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);z-index:2}
+.bd{width:21%;aspect-ratio:1;border-radius:50%;background:var(--wine);display:grid;place-items:center;margin-bottom:5%;box-shadow:0 6px 14px #7a1f2b55}.bd svg{width:42%;fill:#fff}
+.ec .n{font:400 clamp(2.6rem,12vw,3.4rem)/1.15 'Pinyon Script',cursive;color:var(--wine)}.ec .am{font:400 1.5rem 'Cormorant Garamond',serif;color:var(--gold);margin:.1rem 0}
+.ec .dv{display:flex;align-items:center;gap:.6rem;width:72%;margin:1.3rem 0 1.5rem;color:var(--wine);font-size:1.1rem}.ec .dv::before,.ec .dv::after{content:"";flex:1;height:1px;background:var(--gold)}
+.ec .dd{font:400 1.45rem 'Cormorant Garamond',serif;color:var(--ink);letter-spacing:.03em}.ec .ci{font:400 1.3rem 'Cormorant Garamond',serif;color:#7d6c5b;margin:.9rem 0 1.5rem}
+.ob{border:0;cursor:pointer;padding:.85rem 3.4rem;border-radius:40px;background:#4a2322;color:#f4ead7;font:600 1.05rem 'Cinzel',serif;letter-spacing:.08em;box-shadow:0 8px 18px #4a232266}
+body.ar .ec .n{font-size:2.8rem}body.ar .ec .dd,body.ar .ec .ci{font-size:1.5rem}body.ar .ob{font-size:1.2rem}
 /* hero */
 .hero{position:relative;min-height:100svh;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 38%,#f6eedd 0,#eadfcc 60%,#e1d3b8 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6svh 1.6rem}
 .hero::before{content:"";position:absolute;inset:16px;border:1px solid var(--gold);pointer-events:none}
@@ -88,9 +90,12 @@ body.ar .frame p,body.ar .thanks p{line-height:2.2;font-style:normal}body.ar .em
 body.ar .lg{font-family:'Cinzel',serif}
 </style></head><body class="lock">
 <button class="lg" id="lg" type="button">العربية</button>
-<div id="env"><div class="flap"><svg class="emb-svg top" viewBox="0 0 400 400" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><defs><g id="h1"><path d="M200 20C200 60 210 90 200 130M200 130C230 120 260 90 250 60C245 40 220 45 225 62M200 92C240 82 290 100 300 60C305 35 275 30 275 50M200 172C250 162 330 190 340 130C344 100 310 95 312 118M215 205C250 195 280 215 300 245C260 250 230 235 215 205"/></g><g id="m1"><use href="#h1"/><use href="#h1" transform="translate(400 0) scale(-1 1)"/></g></defs><use href="#m1" transform="translate(2 2)" stroke="#1c0a0a" opacity=".7"/><use href="#m1" transform="translate(-1.2 -1.2)" stroke="#d9a090" opacity=".4"/><use href="#m1" stroke="#5e3330"/></svg></div><svg class="emb-svg bot" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><g id="h2"><path d="M200 20C200 60 210 90 200 130M200 130C230 120 260 90 250 60C245 40 220 45 225 62M200 92C240 82 290 100 300 60C305 35 275 30 275 50M200 172C250 162 330 190 340 130C344 100 310 95 312 118M215 205C250 195 280 215 300 245C260 250 230 235 215 205"/></g><g id="m2"><use href="#h2"/><use href="#h2" transform="translate(400 0) scale(-1 1)"/></g></defs><use href="#m2" transform="translate(2 2)" stroke="#1c0a0a" opacity=".7"/><use href="#m2" transform="translate(-1.2 -1.2)" stroke="#d9a090" opacity=".4"/><use href="#m2" stroke="#5e3330"/></svg><div class="emb"><b data-t="nm">Ali &amp; Farah</b><span data-t="dt">30 · 12 · 2026</span></div>
-<svg class="seal" viewBox="0 0 120 80" fill="none" stroke="#d8b865" stroke-width="2.2" stroke-linecap="round"><path d="M60 72V40M60 40C48 40 34 32 24 14M60 40C72 40 86 32 96 14M60 56C50 56 40 50 32 38M60 56C70 56 80 50 88 38"/><g fill="#d8b865" stroke="none"><ellipse cx="60" cy="30" rx="5" ry="11"/><ellipse cx="38" cy="24" rx="3.5" ry="7" transform="rotate(-35 38 24)"/><ellipse cx="82" cy="24" rx="3.5" ry="7" transform="rotate(35 82 24)"/><ellipse cx="45" cy="44" rx="3" ry="6" transform="rotate(-50 45 44)"/><ellipse cx="75" cy="44" rx="3" ry="6" transform="rotate(50 75 44)"/></g></svg>
-<div class="tap" data-t="tap">TAP TO OPEN</div></div>
+<div id="env"><div class="ec">
+<i class="dm" style="top:8px;left:8px"></i><i class="dm" style="top:8px;right:8px"></i><i class="dm" style="bottom:8px;left:8px"></i><i class="dm" style="bottom:8px;right:8px"></i>
+<div class="bd"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.800-8 11-8 11z"/></svg></div>
+<div class="n" data-t="n1">Ali</div><div class="am">&amp;</div><div class="n" data-t="n2">Farah</div><div class="dv">✿</div>
+<div class="dd" data-t="edate">December 30, 2026</div><div class="ci" data-t="cord">Cordially Invites</div>
+<button class="ob" type="button" data-t="open">Open</button></div></div>
 
 <section class="hero"><h6 data-t="fam">TOGETHER WITH THEIR FAMILIES</h6><h1 class="script" data-t="nm">Ali &amp; Farah</h1><div class="orn" style="margin:.4rem auto 1rem;width:60%"><b></b></div><div class="date" data-t="d2">30.12.2026</div>
 </section>
@@ -133,8 +138,8 @@ body.ar .lg{font-family:'Cinzel',serif}
 const $=id=>document.getElementById(id),au=$('au');let on=false;
 function mus(p){on=p;$('vin').classList.toggle('spin',p);$('play').textContent=p?'❚❚':'▶';p?au.play().catch(()=>{}):au.pause()}
 $('play').onclick=$('vin').onclick=()=>mus(!on);
-$('env').onclick=()=>{$('env').classList.add('open');document.body.classList.remove('lock');mus(true)};
-const AR={"nm": "علي و فرح", "dt": "٣٠ · ١٢ · ٢٠٢٦", "tap": "اضغط للفتح", "fam": "بحضور عائلتيهما", "d2": "٣٠.١٢.٢٠٢٦", "love": "◇ بكل حب ◇", "dear": "أهلنا وأحباءنا", "msg": "في هذا اليوم الجميل، يسعدنا أن نشارككم لحظاتنا المضيئة وبسمات قصة حبنا الصادقة.", "big": "◇ اليوم الموعود ◇", "cd": "العد التنازلي", "until": "حتى يومنا الكبير", "days": "يوم", "hrs": "ساعة", "min": "دقيقة", "sec": "ثانية", "when": "الأربعاء · ٣٠ ديسمبر ٢٠٢٦ · ٧:٠٠ م", "place": "◇ مكان الحفل ◇", "hall": "كلوب وان للمناسبات", "area": "المعادي، القاهرة", "loc": "الموقع 📍", "story": "◇ قصتنا ◇", "rsvp": "◇ تأكيد الحضور ◇", "yn": "اسمك", "att": "هل ستحضر يومنا؟", "yes": "يسعدني الحضور ✓", "no": "أعتذر عن الحضور", "cg": "اكتب تهنئتك", "send": "إرسال ♥", "ty": "شكراً لكم", "rec": "تم استلام ردك.", "ty2": "لمشاركتنا أسعد أيام حياتنا.<br>مع حبنا، علي وفرح"};let L='en';
+document.querySelector('.ob').onclick=()=>{$('env').classList.add('open');document.body.classList.remove('lock');mus(true)};
+const AR={"n1":"علي","n2":"فرح","edate":"٣٠ ديسمبر ٢٠٢٦","cord":"يدعونكم بكل ود","open":"افتح","mono":"ع و ف","nm": "علي و فرح", "dt": "٣٠ · ١٢ · ٢٠٢٦", "tap": "اضغط للفتح", "fam": "بحضور عائلتيهما", "d2": "٣٠.١٢.٢٠٢٦", "love": "◇ بكل حب ◇", "dear": "أهلنا وأحباءنا", "msg": "في هذا اليوم الجميل، يسعدنا أن نشارككم لحظاتنا المضيئة وبسمات قصة حبنا الصادقة.", "big": "◇ اليوم الموعود ◇", "cd": "العد التنازلي", "until": "حتى يومنا الكبير", "days": "يوم", "hrs": "ساعة", "min": "دقيقة", "sec": "ثانية", "when": "الأربعاء · ٣٠ ديسمبر ٢٠٢٦ · ٧:٠٠ م", "place": "◇ مكان الحفل ◇", "hall": "كلوب وان للمناسبات", "area": "المعادي، القاهرة", "loc": "الموقع 📍", "story": "◇ قصتنا ◇", "rsvp": "◇ تأكيد الحضور ◇", "yn": "اسمك", "att": "هل ستحضر يومنا؟", "yes": "يسعدني الحضور ✓", "no": "أعتذر عن الحضور", "cg": "اكتب تهنئتك", "send": "إرسال ♥", "ty": "شكراً لكم", "rec": "تم استلام ردك.", "ty2": "لمشاركتنا أسعد أيام حياتنا.<br>مع حبنا، علي وفرح"};let L='en';
 function setLang(l){L=l;document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';document.body.classList.toggle('ar',l=='ar');
 document.querySelectorAll('[data-t]').forEach(e=>{if(e.dataset.en==null)e.dataset.en=e.innerHTML;e.innerHTML=l=='ar'?AR[e.dataset.t]:e.dataset.en});
 $('lg').textContent=l=='ar'?'English':'العربية';try{localStorage.setItem('lang',l)}catch(e){}}
